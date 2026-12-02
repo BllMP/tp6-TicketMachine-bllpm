@@ -68,4 +68,11 @@ class TicketMachineTest {
 
 		assertEquals(50, machine.getTotal(), "Le total collecte doit etre mis a jour après impression");
 	}
+
+	@Test
+	void refundReturnCorrectAmount(){
+		machine.insertMoney(30);
+
+		assertEquals(30, machine.refund(),"Le remboursement est incorrect");
+	}
 }
