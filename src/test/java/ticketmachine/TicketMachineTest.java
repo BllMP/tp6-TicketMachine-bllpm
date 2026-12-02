@@ -41,10 +41,19 @@ class TicketMachineTest {
 	}
 
 	@Test 
-	//S3 : on imprime le ticket si le montant inséré est suffisant
+	//S4 : on imprime le ticket si le montant inséré est suffisant
 	void printTicketSufficientBalance(){
 		machine.insertMoney(PRICE);
 
 		assertTrue(machine.printTicket(),"Le ticket peut etre imprime lorsque si la balance est suffisante");
+	}
+
+	@Test 
+	//Quand on imprime un ticket la balance est décrémentée du prix du ticket
+	void printTicketDecrementBalance(){
+		machine.insertMoney(70);
+		machine.printTicket();
+
+		assertEquals(20, machine.getBalance(), "La balance doit diminue du prix du ticket");
 	}
 }
