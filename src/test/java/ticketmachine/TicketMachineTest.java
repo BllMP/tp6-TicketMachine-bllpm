@@ -75,4 +75,15 @@ class TicketMachineTest {
 
 		assertEquals(30, machine.refund(),"Le remboursement est incorrect");
 	}
+
+	@Test
+// S8 : refund() remet la balance à zéro
+void refundResetsBalance() {
+    machine.insertMoney(30);
+
+    machine.refund();
+
+    assertEquals(0, machine.getBalance(),
+            "La balance devrait être remise à zéro après remboursement");
+}
 }
