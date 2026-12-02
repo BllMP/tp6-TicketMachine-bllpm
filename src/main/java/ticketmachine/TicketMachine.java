@@ -88,7 +88,7 @@ public class TicketMachine {
 		}
 
 		balance -= price;
-
+		total += price;
 
 		System.out.println("##################");
 		System.out.println("# The BlueJ Line");
