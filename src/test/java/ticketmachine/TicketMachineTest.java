@@ -34,9 +34,17 @@ class TicketMachineTest {
 	}
 
 	@Test
-	//S3 : onn’imprime pas le ticket si le montant inséré est insuffisant
+	//S3 : on imprime pas le ticket si le montant inséré est insuffisant
 	void notPrintTicketInsufficientBalance(){
-		machine.insertMoney(10);
+		machine.insertMoney(40);
 		assertFalse(machine.printTicket(),"Le ticket ne doit pas etre imprime");
+	}
+
+	@Test 
+	//S3 : on imprime le ticket si le montant inséré est suffisant
+	void printTicketSufficientBalance(){
+		machine.insertMoney(PRICE);
+
+		assertTrue(machine.printTicket(),"Le ticket peut etre imprime lorsque si la balance est suffisante");
 	}
 }
