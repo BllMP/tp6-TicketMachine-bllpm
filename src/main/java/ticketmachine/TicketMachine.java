@@ -63,8 +63,14 @@ public class TicketMachine {
 	 * @throws IllegalArgumentException if amount is not positive
 	 */
 	public void insertMoney(int amount) {
-		balance = balance + amount;
-	}
+
+    if (amount < 0) {
+        throw new IllegalArgumentException(
+                "Amount must be positive");
+    }
+
+    balance = balance + amount;
+}
 
 	/**
 	 * Refunds the balance to customer

@@ -79,11 +79,18 @@ class TicketMachineTest {
 	@Test
 // S8 : refund() remet la balance à zéro
 void refundResetsBalance() {
-    machine.insertMoney(30);
+		machine.insertMoney(30);
 
-    machine.refund();
+		machine.refund();
 
-    assertEquals(0, machine.getBalance(),
-            "La balance devrait être remise à zéro après remboursement");
-}
+		assertEquals(0, machine.getBalance(),
+		"La balance devrait être remise à zéro après remboursement");
+	}
+
+	@Test
+	// S9 : on ne peut pas insérer un montant négatif
+	void cannotInsertNegativeAmount() {
+		assertThrows(IllegalArgumentException.class,
+		() -> machine.insertMoney(-10));
+	}
 }
