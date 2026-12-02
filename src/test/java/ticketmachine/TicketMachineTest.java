@@ -56,4 +56,16 @@ class TicketMachineTest {
 
 		assertEquals(20, machine.getBalance(), "La balance doit diminue du prix du ticket");
 	}
+
+	@Test
+	//S6 :  le montant collecté est mis à jour quand on imprime un ticket (pas avant)
+	void printTicketUpdateTotalCollected(){
+		machine.insertMoney(80);
+
+		assertEquals(0, machine.getTotal(), "Le total ne doit pas etre modifie avant l_impression");
+
+		machine.printTicket();
+
+		assertEquals(50, machine.getTotal(), "Le total collecte doit etre mis a jour après impression");
+	}
 }
